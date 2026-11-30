@@ -4,31 +4,27 @@ using UnityEngine.InputSystem;
 public class camera_rotation : MonoBehaviour
 {
 
-    [SerializeField] private InputActionReference controls;
-    [SerializeField] private Transform playertransform;
-    [SerializeField] private float rotationSpeed;
+    public float sensitivity = 100f;
 
-    private float xRotation = 0f;
-    private float yRotation = 0f;
+    public Transform playerBody;
+
+    float xRotation = 0f;
 
     void Start()
     {
-        Cursor.lockState = CursorLockMode.Locked;
+     Cursor.lockState = CursorLockMode.Locked;
     }
 
     
     void Update()
     {
-        Vector2 input = controls.action.ReadValue<Vector2>();
-        Vector3 eulerAngles = transform.rotation.eulerAngles;
+        float mouseX = Input.GetAxis("Mouse X") * sensitivity * Time.deltaTime;
+        float mouseY = Input.GetAxis("Mouse Y") * sensitivity * Time.deltaTime;
 
-        xRotation -= input.y * rotationSpeed;
-        yRotation += input.x * rotationSpeed;
+        xRotation -= mouseY;
         xRotation = Mathf.Clamp(xRotation, -90f, 90f);
 
-        eulerAngles.x = xRotation;
-        eulerAngles.y = yRotation;
-
-        transform.rotation = Quaternion.Euler(eulerAngles);
+        transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
+                playerBody.Rotate(Vector3.up * mouseX);
     }
 }

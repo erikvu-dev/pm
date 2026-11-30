@@ -269,9 +269,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1493a274ab3f3e444abe8d0bd818cc91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::fp
-  controls: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  playertransform: {fileID: 598046843}
-  rotationSpeed: 10
+  sensitivity: 1000
+  playerBody: {fileID: 598046843}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -412,6 +411,7 @@ GameObject:
   - component: {fileID: 598046841}
   - component: {fileID: 598046840}
   - component: {fileID: 598046845}
+  - component: {fileID: 598046846}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -540,6 +540,19 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &598046846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 598046839}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 562cbf79f6d869c44b28d490d997aa8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  moveSpeed: 5
 --- !u!1 &713495465
 GameObject:
   m_ObjectHideFlags: 0
@@ -673,8 +686,8 @@ Transform:
   m_GameObject: {fileID: 713495465}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: -0.15, y: 7, z: -11.99}
-  m_LocalScale: {x: 11, y: 1, z: 23.08128}
+  m_LocalPosition: {x: 0, y: 6.6, z: -11.99}
+  m_LocalScale: {x: 11, y: 1, z: 20.712448}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -861,7 +874,7 @@ Transform:
   m_GameObject: {fileID: 898256132}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -11, y: 7, z: 0}
+  m_LocalPosition: {x: -11, y: 6.6, z: 0}
   m_LocalScale: {x: 11, y: 1, z: 24}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1000,8 +1013,8 @@ Transform:
   m_GameObject: {fileID: 1010135814}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: -0.15, y: 7, z: 12.17}
-  m_LocalScale: {x: 11, y: 1, z: 23.08128}
+  m_LocalPosition: {x: -0.15, y: 6.6, z: 12.17}
+  m_LocalScale: {x: 11, y: 1, z: 20.819107}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1139,7 +1152,7 @@ Transform:
   m_GameObject: {fileID: 1192681367}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 11, y: 7, z: 0}
+  m_LocalPosition: {x: 11, y: 6.6, z: 0}
   m_LocalScale: {x: 11, y: 1, z: 24}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1157,26 +1170,14 @@ GameObject:
   - component: {fileID: 1245838092}
   - component: {fileID: 1245838091}
   - component: {fileID: 1245838090}
-  - component: {fileID: 1245838089}
+  - component: {fileID: 1245838094}
   m_Layer: 0
   m_Name: button
-  m_TagString: Untagged
+  m_TagString: button
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1245838089
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1245838088}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cde510f2ffb32d6428eff280d49bbf15, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::buttonscript
 --- !u!65 &1245838090
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1269,6 +1270,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1245838094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1245838088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cde510f2ffb32d6428eff280d49bbf15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
+  distance: 10
+  doorController: {fileID: 2036708872}
 --- !u!1 &1921319819
 GameObject:
   m_ObjectHideFlags: 0
@@ -1396,7 +1411,7 @@ GameObject:
   - component: {fileID: 2036708872}
   m_Layer: 0
   m_Name: door
-  m_TagString: Untagged
+  m_TagString: door
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1532,6 +1547,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: acc24e65316242e47a1df10f75753bbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::doorscript
+  openHeight: 3
+  speed: 2
 --- !u!1 &2117490021
 GameObject:
   m_ObjectHideFlags: 0
@@ -1665,8 +1682,8 @@ Transform:
   m_GameObject: {fileID: 2117490021}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.33033, z: 0.5}
-  m_LocalScale: {x: 22, y: 2, z: 24}
+  m_LocalPosition: {x: 0, y: 0, z: 0.5}
+  m_LocalScale: {x: 35.2572, y: 2, z: 34.0464}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
